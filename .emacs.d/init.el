@@ -163,6 +163,9 @@
 
   ;; (setq display-line-numbers-type 'relative) ; line numbers relative to current line
 
+  ;; Use system clipboard in terminals that support OSC 52
+  (setq xterm-extra-capabilities '(getSelection setSelection modifyOtherKeys))
+
   ;; line duplication, with or without commenting the first one
   (defun duplicate-line (&optional commentfirst)
     "duplicate line at point; if commentfirst is non-nil, comment the original" 
