@@ -164,7 +164,8 @@
   ;; (setq display-line-numbers-type 'relative) ; line numbers relative to current line
 
   ;; Use system clipboard in terminals that support OSC 52
-  (setq xterm-extra-capabilities '(getSelection setSelection modifyOtherKeys))
+  ;; Don't use getSelection: tmux < 3.8 replies with a format that emacs can't match.
+  (setq xterm-extra-capabilities '(setSelection modifyOtherKeys))
 
   ;; line duplication, with or without commenting the first one
   (defun duplicate-line (&optional commentfirst)
